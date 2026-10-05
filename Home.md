@@ -1,8 +1,3 @@
-Zeker. Ik heb de huidige **1.3.0 stable docs** erbij gepakt en op basis daarvan een nieuwe `Home.md` gemaakt die beter aansluit op wat nu daadwerkelijk in de integratie zit.
-
-Je kunt onderstaande inhoud rechtstreeks als **Wiki Home** gebruiken:
-
-```markdown
 # FireServiceRota / BrandweerRooster Extended for Home Assistant
 
 **Current stable release: `1.3.0`**
@@ -631,4 +626,3 @@ FireServiceRota Extended is based on the original Home Assistant FireServiceRota
 Extended development and maintenance:
 
 **Bernd Edelijn**
-```
