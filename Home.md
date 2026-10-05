@@ -10,6 +10,8 @@ The original integration and its core design remain credited to the original pro
 
 > Home Assistant is an additional information and automation layer. Do not use it as your only emergency alerting method. Official pager, app, P2000 and/or other approved alerting channels remain leading.
 
+> All examples in this Wiki use anonymized placeholder data. Station names, vehicle numbers, incident IDs, membership IDs, locations, dates and times are examples only and do not represent a real operational environment.
+
 ---
 
 ## What's new in 1.3.0
@@ -79,7 +81,7 @@ Example:
 ```yaml
 action: fireservicerota.set_station_availability
 data:
-  station_id: 123
+  station_id: 123  # example placeholder
   available: false
   mode: next_schedule_change
 response_variable: result
@@ -183,7 +185,7 @@ This can be useful for dashboards and spoken incident summaries.
 Example:
 
 ```text
-7 mensen hebben opkomen aangegeven.
+7 people have indicated that they are responding.
 ```
 
 ## Own assignment
@@ -279,7 +281,7 @@ A manual opt-in service is available:
 ```yaml
 action: fireservicerota.backfill_history_staffing
 data:
-  incident_id: "1234567"
+  incident_id: "1234567"  # example placeholder
 ```
 
 The service only enriches historic snapshots when the source API still exposes the required data.
@@ -431,7 +433,7 @@ This means spoken feedback can depend on the refreshed BrandweerRooster state ra
 Example spoken response:
 
 ```text
-Gramsbergen is nu niet paraat tot 14:45.
+Example Station is now unavailable until 14:45.
 ```
 
 ---
@@ -443,12 +445,12 @@ The Home Assistant Companion app supports Assist prompts in CarPlay Quick Access
 Useful examples include:
 
 ```text
-Brandweer Gramsbergen paraat
-Brandweer Gramsbergen niet paraat
-Brandweer Hardenberg paraat
-Brandweer Hardenberg niet paraat
-Brandweer actieve melding
-Brandweer laatste melding
+Fire service Example Station A available
+Fire service Example Station A unavailable
+Fire service Example Station B available
+Fire service Example Station B unavailable
+Fire service active incident
+Fire service latest incident
 ```
 
 A CarPlay Assist prompt can call the same central logic used by dashboards and normal Home Assistant Assist.
@@ -476,23 +478,23 @@ Incident attributes can also be used to build concise Assist responses.
 An active incident response can include:
 
 ```text
-Prio 1.
-Woningbrand Stationsstraat.
-Opkomst: TS 04-2333.
-7 mensen hebben opkomen aangegeven.
-Je hebt opkomen aangegeven.
-Je bent ingedeeld als manschap.
+Priority 1.
+Building fire Example Street.
+Turnout: TS 01-2345.
+7 people have indicated that they are responding.
+You have indicated that you are responding.
+You have been assigned as crew.
 ```
 
 A historical response can include:
 
 ```text
-De laatste melding was 29-09 om 17:08.
-Prio 2.
-OMS brandmelding ...
-Opkomst: TS 042333.
-10 mensen hebben opkomen aangegeven.
-Jij hebt opkomen aangegeven.
+The latest incident was earlier today.
+Priority 2.
+Automatic fire alarm at Example Location.
+Turnout: TS 01-2345.
+10 people indicated that they were responding.
+You indicated that you were responding.
 ```
 
 Only announce assignment information when:
@@ -556,17 +558,21 @@ They do **not** close or reopen the incident in BrandweerRooster.
 
 Incident data can contain operational and location-sensitive information.
 
-Before sharing logs, screenshots or issue reports, remove:
+Before publishing examples, logs, screenshots or issue reports, anonymize or remove:
 
-- private addresses;
+- real station/post names;
+- real vehicle numbers or callsigns;
+- real streets, addresses and incident locations;
+- real incident dates and times when they could identify an event;
+- account, station, membership and incident IDs;
 - personal names;
-- account IDs;
-- membership IDs unless required;
-- device identifiers;
-- tokens/passwords;
-- exact coordinates unless required;
-- historic incident exports;
+- device and notifier names;
+- exact coordinates;
+- tokens, passwords and other credentials;
+- full historic incident exports;
 - unrelated Home Assistant household information.
+
+Use neutral placeholders such as `Example Station`, `Example Street`, `TS 01-2345`, `station_id: 123`, `membership_id: 12345` and `incident_id: 1234567` in public documentation.
 
 ---
 
